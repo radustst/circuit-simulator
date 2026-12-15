@@ -1,0 +1,23 @@
+{
+  "name": "circuit-simulator",
+  "version": "1.0.0",
+  "description": "A SPICE-style circuit simulator written from scratch in TypeScript, with a schematic editor that runs in the browser.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "compare": "vite-node scripts/compare-ngspice.ts"
+  },
+  "author": "Radu-Stefan Munteanu",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vite-node": "^6.0.0",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}

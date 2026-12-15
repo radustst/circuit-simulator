@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nodal: a circuit simulator in the browser</title>
+    <meta name="description" content="Draw a circuit and simulate it in your browser. A SPICE-style engine written from scratch: modified nodal analysis, Newton-Raphson, transient and AC analysis." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f2629'/%3E%3Cpath d='M3 20h6l3-9 4 14 4-14 3 9h6' fill='none' stroke='%23f4d03f' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="brand-name">Nodal</span>
+        <span class="brand-sub">circuit simulator</span>
+      </div>
+      <label class="examples">
+        <span class="sr-only">Example circuit</span>
+        <select id="examples"></select>
+      </label>
+      <div class="top-actions">
+        <button id="undo" class="ghost" title="Undo (Ctrl+Z)">Undo</button>
+        <button id="redo" class="ghost" title="Redo (Ctrl+Shift+Z)">Redo</button>
+        <button id="fit" class="ghost" title="Fit the drawing to the screen (F)">Fit</button>
+        <button id="clear" class="ghost" title="Start an empty sheet">New</button>
+        <button id="netlist-btn" class="ghost" title="Show the SPICE netlist">Netlist</button>
+        <button id="share" class="ghost" title="Copy a link to this circuit">Copy link</button>
+        <a class="ghost source" href="https://github.com/radustst/circuit-simulator" target="_blank" rel="noopener">Source</a>
+      </div>
+    </header>
+
+    <main class="app">
+      <nav class="tools" id="tools" aria-label="Parts and tools"></nav>
+
+      <section class="bench">
+        <div class="sheet">
+          <canvas id="editor" aria-label="Schematic editor"></canvas>
+          <p class="sheet-hint" id="hint"></p>
+        </div>
+        <div class="scope">
+          <div class="scope-bar">
+            <div class="channels" id="channels"></div>
+            <span class="status" id="status" role="status"></span>
+          </div>
+          <canvas id="scope" aria-label="Simulation results"></canvas>
+          <div class="op-table" id="op-table" hidden></div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="panel" id="inspector"></section>
+        <section class="panel analysis">
+          <h2>Simulation</h2>
+          <div class="segmented" role="radiogroup" aria-label="Analysis type" id="analysis-type">
+            <button role="radio" data-type="tran">Over time</button>
+            <button role="radio" data-type="ac">Frequency</button>
+            <button role="radio" data-type="op">DC point</button>
+          </div>
+          <div id="analysis-fields"></div>
+          <div class="run-row">
+            <button id="run" class="primary">Run simulation</button>
+            <label class="check"><input type="checkbox" id="autorun" checked /> Rerun on every change</label>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <dialog id="netlist-dialog">
+      <form method="dialog" class="netlist-form">
+        <h2>SPICE netlist</h2>
+        <p>This is what the schematic becomes before simulation. Edit it and press <em>Run this netlist</em> to try SPICE syntax directly: R, C, L, V, I, D, Q and E elements, SIN and PULSE sources, and .op, .tran and .ac analyses.</p>
+        <textarea id="netlist-text" spellcheck="false" rows="18"></textarea>
+        <div class="dialog-actions">
+          <button id="netlist-copy" type="button" class="ghost">Copy</button>
+          <button id="netlist-run" type="button" class="primary">Run this netlist</button>
+          <button value="close" class="ghost">Close</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
